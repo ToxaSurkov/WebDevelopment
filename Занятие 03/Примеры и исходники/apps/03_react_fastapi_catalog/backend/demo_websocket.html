@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebSocket · эхо</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; background: #f5f8f8; color: #162c35; margin: 0; }
+    main { max-width: 38rem; margin: 3rem auto; padding: 1rem; }
+    form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
+    input, button { font: inherit; padding: .55rem; }
+    input { max-width: 100%; }
+    #messages { padding-left: 1.5rem; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Эхо через WebSocket</h1>
+    <p id="status" role="status">Подключаемся…</p>
+    <form id="form">
+      <label>Сообщение <input id="message" required maxlength="500" value="Привет"></label>
+      <button id="send" disabled>Отправить</button>
+    </form>
+    <ul id="messages" aria-label="Ответы сервера"></ul>
+  </main>
+  <script type="module">
+    const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const socket = new WebSocket(protocol + '//' + location.host + '/ws');
+    const status = document.querySelector('#status');
+    const button = document.querySelector('#send');
+    const input = document.querySelector('#message');
+    socket.addEventListener('open', () => {
+      status.textContent = 'Соединение открыто';
+      button.disabled = false;
+    });
+    socket.addEventListener('close', () => {
+      status.textContent = 'Соединение закрыто. Обновите страницу для повторного подключения.';
+      button.disabled = true;
+    });
+    socket.addEventListener('message', ({ data }) => {
+      const item = document.createElement('li');
+      item.textContent = data;
+      document.querySelector('#messages').append(item);
+    });
+    document.querySelector('#form').addEventListener('submit', event => {
+      event.preventDefault();
+      if (socket.readyState === WebSocket.OPEN) socket.send(input.value);
+    });
+  </script>
+</body>
+</html>
