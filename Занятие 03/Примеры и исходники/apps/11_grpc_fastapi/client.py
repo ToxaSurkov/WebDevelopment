@@ -6,6 +6,10 @@ import catalog_pb2
 import catalog_pb2_grpc
 
 
+# Запускает консольный gRPC-клиент: читает id публикации и адрес сервера из аргументов.
+# Проверяет диапазон int32, открывает канал и создаёт сгенерированный CatalogStub.
+# Через stub отправляет GetPublicationRequest, ждёт ответ до пяти секунд и печатает его.
+# При ошибке RPC выводит код и описание ошибки и завершает программу с кодом 1.
 def main():
     parser = argparse.ArgumentParser(description="Запрос публикации через gRPC")
     parser.add_argument("id", type=int, nargs="?", default=1)

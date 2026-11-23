@@ -14,6 +14,9 @@ PUBLICATIONS = {
 
 
 class CatalogService(catalog_pb2_grpc.CatalogServicer):
+    # Обрабатывает RPC GetPublication, объявленный в catalog.proto.
+    # request содержит переданный клиентом id, а context позволяет вернуть статус ошибки.
+    # Найденная запись превращается в protobuf-сообщение Publication и отправляется клиенту.
     async def GetPublication(self, request, context):
         publication = PUBLICATIONS.get(request.id)
         if publication is None:
@@ -21,6 +24,10 @@ class CatalogService(catalog_pb2_grpc.CatalogServicer):
         return catalog_pb2.Publication(**publication)
 
 
+# Управляет временем жизни gRPC-сервера вместе с приложением FastAPI.
+# До yield регистрирует обработчик CatalogService и запускает слушатель на порту 50051
+# (или GRPC_PORT). После yield останавливает сервер, дав текущим RPC до секунды на завершение.
+# Параметр _app передаёт FastAPI; в этом примере он не используется.
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     server = grpc.aio.server(options=[("grpc.so_reuseport", 0)])
@@ -36,6 +43,9 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(title="Один каталог через HTTP и gRPC", lifespan=lifespan)
 
 
+# Обрабатывает HTTP GET: publication_id берётся из адреса запроса.
+# Читает тот же словарь PUBLICATIONS, которым пользуется gRPC-обработчик.
+# Возвращённый словарь FastAPI преобразует в JSON; отсутствующий id приводит к HTTP 404.
 @app.get("/api/publications/{publication_id}")
 async def read_publication(publication_id: int):
     publication = PUBLICATIONS.get(publication_id)
