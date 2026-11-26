@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | 1 | [Публикация на GitHub Pages и Hugging Face Spaces](Занятие%2001/Практика_01_GitHub_Pages_HF_Gradio.pdf) | 30 ноября 2026 |
 | 2 | [Трекер на React или Svelte с публикацией через GitHub Actions](Занятие%2002/Практика%2002) | 7 декабря 2026 |
-| 3 | [Backend на FastAPI, SQLite и Tailscale — самостоятельная генерация](Занятие%2003/Практика%2003/Практика_03_Backend_FastAPI_SQLite_Tailscale_самостоятельная_генерация.pdf) | 18 декабря 2026 |
+| 3 | [Backend на FastAPI, SQLite и Tailscale — самостоятельная генерация](Занятие%2003/Практика%2003/Практика_03_Backend_FastAPI_SQLite_Tailscale_short.pdf) | 18 декабря 2026 |
 
 ## Changelog
 
