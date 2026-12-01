@@ -12,6 +12,7 @@
 | Занятие 1 | [Открыть презентацию](https://docs.google.com/presentation/d/1ityBWfRn7nxjBwbCo5Mpz3f63Gzqnu5x/edit?slide=id.p1#slide=id.p1) |
 | Занятие 2 | [Открыть презентацию](https://docs.google.com/presentation/d/1WWIF17z6_N_5_2aVi2EQjhMcF7A6gbw4/edit) |
 | Занятие 3 | [Открыть презентацию](https://docs.google.com/presentation/d/1kCkBmoYc0swtTUE-4hAx6rUBvAHAC-Py/edit) · [Код и команды запуска](Занятие%2003/Примеры%20и%20исходники/README.md) |
+| Занятие 4 | [Веб-серверы, Docker Compose, Redis и Celery — код и команды запуска](Занятие%2004/Примеры%20и%20исходники/README.md) |
 
 ## Практические задания
 

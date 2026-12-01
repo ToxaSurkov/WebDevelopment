@@ -1,0 +1,23 @@
+worker_processes 1;
+pid "@LOGS@/nginx.pid";
+error_log "@LOGS@/error.log";
+events { worker_connections 256; }
+http {
+    include "@MIME@";
+    default_type application/octet-stream;
+    access_log "@LOGS@/access.log";
+    server {
+        listen 127.0.0.1:8080;
+        root "@DIST@";
+        index index.html;
+        location /api/ {
+            # Без / в конце: сохранить /api/publications.
+            proxy_pass http://127.0.0.1:8008;
+            proxy_set_header Host $host;
+        }
+        location = /docs { proxy_pass http://127.0.0.1:8008; }
+        location = /openapi.json { proxy_pass http://127.0.0.1:8008; }
+        location /assets/ { try_files $uri =404; }
+        location / { try_files $uri $uri/ /index.html; }
+    }
+}

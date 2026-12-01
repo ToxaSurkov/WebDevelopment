@@ -1,0 +1,6 @@
+{
+  "name": "lesson04-catalog", "private": true, "version": "1.0.0", "type": "module",
+  "scripts": {"dev": "vite", "build": "vite build", "preview": "vite preview --host 127.0.0.1"},
+  "dependencies": {"react": "^19.0.0", "react-dom": "^19.0.0"},
+  "devDependencies": {"vite": "^7.0.0", "@vitejs/plugin-react": "^5.0.0"}
+}

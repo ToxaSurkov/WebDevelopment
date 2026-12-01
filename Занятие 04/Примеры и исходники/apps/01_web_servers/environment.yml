@@ -1,0 +1,11 @@
+name: webdevelopment-lesson4
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - nodejs=22
+  - caddy>=2.10,<3
+  - pip
+  - pip:
+      - -r backend/requirements.txt

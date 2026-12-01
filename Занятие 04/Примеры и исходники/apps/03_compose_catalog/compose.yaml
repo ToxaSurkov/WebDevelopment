@@ -1,0 +1,78 @@
+name: webdev-lesson04
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: publications
+      POSTGRES_USER: course
+      POSTGRES_PASSWORD: course_dev_only
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U course -d publications"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  analysis:
+    build: ./analysis
+    environment:
+      ANALYSIS_DELAY_SECONDS: "4"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    build: ./backend
+    image: webdev-lesson04-backend
+    environment: &backend_environment
+      DATABASE_URL: postgresql+psycopg://course:course_dev_only@db:5432/publications
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      ANALYSIS_URL: http://analysis:8000
+    ports:
+      - "127.0.0.1:8008:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      analysis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  worker:
+    image: webdev-lesson04-backend
+    pull_policy: never
+    command: ["celery", "-A", "tasks.app", "worker", "--loglevel=INFO", "--concurrency=2"]
+    environment: *backend_environment
+    depends_on:
+      redis:
+        condition: service_healthy
+      analysis:
+        condition: service_healthy
+  frontend:
+    build: ./frontend
+    environment:
+      API_TARGET: http://api:8000
+    ports:
+      - "127.0.0.1:5174:5174"
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  pgdata:
+  redisdata:
