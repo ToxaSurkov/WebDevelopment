@@ -8,6 +8,13 @@
 | 2 | [Первый контейнер и Dockerfile](apps/02_docker_fastapi/README.md) | Готовый NGINX, собственный образ FastAPI, порты хоста и контейнера | NGINX :8080, FastAPI :8000 |
 | 3 | [Каталог в Compose](apps/03_compose_catalog/README.md) | React/Vite + FastAPI + PostgreSQL + Analysis API + Redis + Celery worker | Каталог :5174, Swagger :8008 |
 
+## Презентации
+
+1. [Веб-серверы и размещение frontend](https://docs.google.com/presentation/d/1kgY8Do9Ie86AeJuO5xYolPYpooAJ-qPniRh32clyulU/edit?usp=drivesdk) — первая часть, без Docker.
+2. [Docker, Compose, Redis и Celery](https://docs.google.com/presentation/d/18teDEogzKpl1GyFqhiXq1IRF8GVQtLQlDiZMkKuGR34/edit?usp=drivesdk) — контейнеры и фоновые задачи.
+
+Доступ к презентациям пока ограничен; для студентов он будет открыт перед занятием.
+
 ## Подготовить заранее
 
 Для примера 1 используйте `apps/01_web_servers/environment.yml`: одна conda-среда содержит Python 3.12, Node.js 22 и Caddy. Windows NGINX устанавливается скриптом в эту же среду. PostgreSQL необязателен: по умолчанию используется SQLite. Подробные команды установки и запуска — в README примера.
