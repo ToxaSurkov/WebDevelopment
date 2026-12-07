@@ -31,7 +31,7 @@ docker compose version
 ## Самый короткий запуск итогового проекта
 
 ```bat
-cd /d "C:\Users\toxayoga\WebDev\Занятие 04\Примеры и исходники\apps\03_compose_catalog"
+cd /d "C:\Users\toxayoga\WebDev\lesson-04\examples\apps\03_compose_catalog"
 docker compose up -d --build --wait
 docker compose ps
 ```

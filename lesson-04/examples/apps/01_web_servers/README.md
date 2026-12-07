@@ -7,7 +7,7 @@
 В Anaconda Prompt создайте одну среду с Python, Node.js/npm и Caddy:
 
 ```bat
-cd /d "C:\Users\toxayoga\WebDev\Занятие 04\Примеры и исходники\apps\01_web_servers"
+cd /d "C:\Users\toxayoga\WebDev\lesson-04\examples\apps\01_web_servers"
 conda env create -f environment.yml
 conda activate webdevelopment-lesson4
 python install_nginx.py
@@ -30,7 +30,7 @@ npm run build
 
 ```bat
 conda activate webdevelopment-lesson4
-cd /d "C:\Users\toxayoga\WebDev\Занятие 04\Примеры и исходники\apps\01_web_servers\backend"
+cd /d "C:\Users\toxayoga\WebDev\lesson-04\examples\apps\01_web_servers\backend"
 python -m uvicorn main:app --host 127.0.0.1 --port 8008
 ```
 
@@ -38,7 +38,7 @@ python -m uvicorn main:app --host 127.0.0.1 --port 8008
 
 ```bat
 conda activate webdevelopment-lesson4
-cd /d "C:\Users\toxayoga\WebDev\Занятие 04\Примеры и исходники\apps\01_web_servers\frontend"
+cd /d "C:\Users\toxayoga\WebDev\lesson-04\examples\apps\01_web_servers\frontend"
 npm run dev
 ```
 
@@ -58,7 +58,7 @@ Caddy уже установлен через environment.yml. Оставить U
 
 ```bat
 conda activate webdevelopment-lesson4
-cd /d "C:\Users\toxayoga\WebDev\Занятие 04\Примеры и исходники\apps\01_web_servers"
+cd /d "C:\Users\toxayoga\WebDev\lesson-04\examples\apps\01_web_servers"
 caddy validate --config Caddyfile --adapter caddyfile
 caddy run --config Caddyfile --adapter caddyfile
 ```
@@ -73,7 +73,7 @@ caddy run --config Caddyfile --adapter caddyfile
 
 ```bat
 conda activate webdevelopment-lesson4
-cd /d "C:\Users\toxayoga\WebDev\Занятие 04\Примеры и исходники\apps\01_web_servers"
+cd /d "C:\Users\toxayoga\WebDev\lesson-04\examples\apps\01_web_servers"
 set "NGINX_HOME=%CONDA_PREFIX%\Library\opt\nginx-1.28.0"
 set "NGINX_RUNTIME=%CONDA_PREFIX%\var\webdev-lesson04-nginx"
 python prepare_nginx.py --nginx-dir "%NGINX_HOME%"

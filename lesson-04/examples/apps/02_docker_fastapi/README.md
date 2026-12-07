@@ -23,7 +23,7 @@ docker rm lesson04-nginx
 ## Собственный FastAPI
 
 ```bat
-cd /d "C:\Users\toxayoga\WebDev\Занятие 04\Примеры и исходники\apps\02_docker_fastapi"
+cd /d "C:\Users\toxayoga\WebDev\lesson-04\examples\apps\02_docker_fastapi"
 docker build -t course-api:1 .
 docker run --rm --name lesson04-api -p 127.0.0.1:8000:8000 course-api:1
 ```

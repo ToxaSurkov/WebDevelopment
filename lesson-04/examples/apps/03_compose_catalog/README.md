@@ -7,7 +7,7 @@
 Остановите Vite и Uvicorn прошлых примеров на :5174 и :8008. Запустите Docker Desktop (Linux containers). Устанавливать зависимости вручную и активировать conda-среду для Compose не нужно.
 
 ```bat
-cd /d "C:\Users\toxayoga\WebDev\Занятие 04\Примеры и исходники\apps\03_compose_catalog"
+cd /d "C:\Users\toxayoga\WebDev\lesson-04\examples\apps\03_compose_catalog"
 docker compose up -d --build --wait
 docker compose ps
 ```
@@ -16,7 +16,7 @@ docker compose ps
 - Swagger Catalog API: [http://127.0.0.1:8008/docs](http://127.0.0.1:8008/docs).
 - Состояние БД: [http://127.0.0.1:8008/health](http://127.0.0.1:8008/health).
 
-В macOS/Linux отличается только переход в папку: `cd ".../Занятие 04/Примеры и исходники/apps/03_compose_catalog"`. Все `docker compose` команды одинаковы. Первый запуск скачивает образы и собирает зависимости. `--wait` проверяет healthcheck там, где он задан, и запуск процессов остальных сервисов; готовность Celery удобно дополнительно проверить ping:
+В macOS/Linux отличается только переход в папку: `cd ".../lesson-04/examples/apps/03_compose_catalog"`. Все `docker compose` команды одинаковы. Первый запуск скачивает образы и собирает зависимости. `--wait` проверяет healthcheck там, где он задан, и запуск процессов остальных сервисов; готовность Celery удобно дополнительно проверить ping:
 
 ```bat
 docker compose exec worker celery -A tasks.app inspect ping
