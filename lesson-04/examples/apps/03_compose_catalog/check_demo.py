@@ -7,7 +7,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--url', default='http://127.0.0.1:8008')
+parser.add_argument('--url', default='http://127.0.0.1:5174')
 parser.add_argument('--worker-cycle', action='store_true')
 args = parser.parse_args()
 

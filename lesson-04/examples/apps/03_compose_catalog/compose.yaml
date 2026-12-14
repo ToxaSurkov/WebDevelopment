@@ -64,15 +64,18 @@ services:
         condition: service_healthy
       analysis:
         condition: service_healthy
-  frontend:
+  caddy:
     build: ./frontend
-    environment:
-      API_TARGET: http://api:8000
     ports:
-      - "127.0.0.1:5174:5174"
+      - "127.0.0.1:5174:80"
     depends_on:
       api:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
 volumes:
   pgdata:
   redisdata:

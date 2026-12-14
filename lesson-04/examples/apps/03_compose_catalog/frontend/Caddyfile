@@ -1,0 +1,26 @@
+{
+    admin off
+    auto_https off
+}
+
+:80 {
+    root * /srv
+    encode zstd gzip
+
+    # Сохраняем /api в URI: FastAPI ожидает /api/publications и /api/jobs.
+    @backend path /api /api/* /docs /docs/* /redoc /openapi.json /health
+    handle @backend {
+        reverse_proxy api:8000
+    }
+
+    # Отсутствующий JS/CSS должен вернуть 404, а не index.html.
+    handle /assets/* {
+        file_server
+    }
+
+    # Прямое открытие и обновление SPA-маршрутов, например /about.
+    handle {
+        try_files {path} /index.html
+        file_server
+    }
+}

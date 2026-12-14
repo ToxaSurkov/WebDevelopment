@@ -19,6 +19,8 @@ export default function App() {
   const [form, setForm] = useState({title:'', year:2026, topic:''});
   const [path, setPath] = useState(window.location.pathname);
   const poll = useRef(null);
+  const analysisSection = useRef(null), analysisInput = useRef(null);
+  const [selectedPublication, setSelectedPublication] = useState(null);
   const stopPolling = () => { clearInterval(poll.current); poll.current = null; };
   async function load(q = query) {
     try { setError(''); setItems(await request('/api/publications?q='+encodeURIComponent(q))); }
@@ -41,6 +43,12 @@ export default function App() {
   async function remove(id) {
     try { await request('/api/publications/'+id,{method:'DELETE'}); await load(); }
     catch(e) { setError(e.message); }
+  }
+  function selectForAnalysis(item) {
+    setText(item.title);
+    setSelectedPublication(item);
+    analysisSection.current?.scrollIntoView({behavior:'smooth', block:'start'});
+    analysisInput.current?.focus({preventScroll:true});
   }
   async function analyze(kind) {
     stopPolling(); setError(''); setBusy(true); setJob(null); setMode(kind);
@@ -67,14 +75,16 @@ export default function App() {
       <div className="grid"><section><h2>Каталог</h2>
         <form onSubmit={e=>{e.preventDefault();load();}}><label>Поиск<input value={query} onChange={e=>setQuery(e.target.value)}/></label><button>Найти</button></form>
         <p role="status">Получено записей: {items.length}</p>
-        {items.map(item=><article key={item.id}><p className="meta">#{item.id} · {item.year} · {item.topic}</p><h3>{item.title}</h3>
-          <button onClick={()=>remove(item.id)}>Удалить</button>{ENABLE_JOBS && <button onClick={()=>setText(item.title)}>Выбрать для анализа</button>}</article>)}
+        {items.map(item=><article key={item.id} className={selectedPublication?.id === item.id ? 'publication-selected' : ''}><p className="meta">#{item.id} · {item.year} · {item.topic}</p><h3>{item.title}</h3>
+          <button onClick={()=>remove(item.id)}>Удалить</button>{ENABLE_JOBS && <button type="button" aria-pressed={selectedPublication?.id === item.id} onClick={()=>selectForAnalysis(item)}>{selectedPublication?.id === item.id ? 'Выбрано для анализа' : 'Выбрать для анализа'}</button>}</article>)}
       </section><section><h2>Добавить публикацию</h2><form onSubmit={create}>
         <label>Название<input required minLength={3} maxLength={160} value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/></label>
         <label>Тема<input required minLength={2} maxLength={70} value={form.topic} onChange={e=>setForm({...form,topic:e.target.value})}/></label>
         <label>Год<input type="number" min={1900} max={2100} required value={form.year} onChange={e=>setForm({...form,year:Number(e.target.value)})}/></label>
         <button disabled={busy}>Создать</button></form></section></div>
-      {ENABLE_JOBS && <section><h2>Анализ текста</h2><label>Текст<input maxLength={10000} value={text} onChange={e=>setText(e.target.value)}/></label>
+      {ENABLE_JOBS && <section ref={analysisSection} className="analysis-panel"><h2>Анализ текста</h2>
+        {selectedPublication && <p className="selection-note" role="status">Выбрана публикация #{selectedPublication.id}: «{selectedPublication.title}». Название подставлено в поле. Для запуска выберите HTTP, BackgroundTasks или Celery.</p>}
+        <label>Текст<input ref={analysisInput} maxLength={10000} value={text} onChange={e=>{setText(e.target.value); setSelectedPublication(null);}}/></label>
         {['HTTP','BackgroundTasks','Celery'].map(kind=><button disabled={busy || !text.trim()} key={kind} onClick={()=>analyze(kind)}>{kind}</button>)}
         <p>HTTP ждёт результат; BackgroundTasks и Celery возвращают ID задачи. Статус обновляется раз в секунду.</p>
         {job && <div role="status"><strong>{mode}: {job.state}</strong><pre>{JSON.stringify(job,null,2)}</pre></div>}
